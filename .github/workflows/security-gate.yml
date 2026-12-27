@@ -38,7 +38,7 @@ jobs:
       - name: SAST scan (semgrep) - High (fail)
         run: |
           python -m pip install --upgrade pip
-          pip install semgrep==1.62.0
+          pip install semgrep==1.190.0
           semgrep scan --config p/ci --severity ERROR --json -o "${EVIDENCE_DIR}/semgrep_high.json"
           python -c 'import json,sys; p=sys.argv[1]; data=json.load(open(p,"r",encoding="utf-8")); results=data.get("results",[]); print(f"semgrep_high_findings={len(results)}"); sys.exit(1 if results else 0)' "${EVIDENCE_DIR}/semgrep_high.json"
 
