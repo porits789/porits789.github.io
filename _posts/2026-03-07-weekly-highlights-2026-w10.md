@@ -3,11 +3,11 @@ layout: post
 title: "Weekly Highlights — 2026-W10"
 date: 2026-03-07 17:40:00 +0900
 tags: [weekly]
-categories: [retro]
-period: weekly
+categories: [weekly]
 source: manual
 summary: "주간 요약 포스트 렌더/분리 표시 확인용 샘플입니다."
-status: published
+status: draft
+published: false
 ---
 
 ## 배운 점
