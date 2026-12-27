@@ -1,0 +1,49 @@
+---
+layout: default
+title: 회고
+permalink: /retro/
+description: "주간·월간 회고 모음"
+---
+
+<section class="hero">
+  <h1>회고</h1>
+  <p class="subtitle">매주, 매달 무엇을 배우고 어디로 가는지 적습니다.</p>
+</section>
+
+{% assign retro_posts = site.posts | where_exp: "post", "post.categories contains 'retro'" %}
+{% assign monthly = retro_posts | where: "period", "monthly" %}
+{% assign weekly = retro_posts | where: "period", "weekly" %}
+
+<section id="monthly" class="section">
+  <h2>월간</h2>
+  {% if monthly.size == 0 %}
+    <p class="muted">(아직 월간 회고가 없습니다)</p>
+  {% else %}
+    <ul class="post-list">
+      {% for post in monthly %}
+        <li>
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <span class="meta">{{ post.date | date: "%Y-%m-%d" }}</span>
+          {% if post.summary %}<p class="excerpt">{{ post.summary }}</p>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>
+
+<section id="weekly" class="section">
+  <h2>주간</h2>
+  {% if weekly.size == 0 %}
+    <p class="muted">(아직 주간 회고가 없습니다)</p>
+  {% else %}
+    <ul class="post-list">
+      {% for post in weekly %}
+        <li>
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <span class="meta">{{ post.date | date: "%Y-%m-%d" }}</span>
+          {% if post.summary %}<p class="excerpt">{{ post.summary }}</p>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>
