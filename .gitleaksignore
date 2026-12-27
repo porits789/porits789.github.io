@@ -1,0 +1,2 @@
+# False positive: 'idempotency_key' in an old push log is a date plus a short commit hash, not a secret.
+e4c893bb7bb71aa3eadeac254a5d66b5282cbc9c:docs/ops/push-logs/push-2026-03-08-ba97daf4.md:generic-api-key:4
